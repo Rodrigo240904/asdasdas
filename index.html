@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Playground HTML</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            padding: 40px;
+            max-width: 500px;
+            width: 100%;
+        }
+        
+        h1 {
+            color: #333;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+        
+        .subtitle {
+            color: #666;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+        
+        .section {
+            margin-bottom: 30px;
+        }
+        
+        .section-title {
+            color: #667eea;
+            font-size: 16px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+        
+        input[type="text"],
+        input[type="color"],
+        textarea {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 14px;
+            font-family: inherit;
+            margin-bottom: 10px;
+            transition: border-color 0.3s;
+        }
+        
+        input[type="text"]:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-right: 10px;
+            margin-bottom: 10px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+        }
+        
+        button:active {
+            transform: translateY(0);
+        }
+        
+        button.secondary {
+            background: #f0f0f0;
+            color: #333;
+        }
+        
+        button.secondary:hover {
+            background: #e0e0e0;
+        }
+        
+        #output {
+            background: #f5f5f5;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+            min-height: 50px;
+            border: 2px solid #e0e0e0;
+            word-wrap: break-word;
+            color: #333;
+        }
+        
+        .boxes {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        
+        .box {
+            width: 60px;
+            height: 60px;
+            background: #667eea;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+        
+        .box:hover {
+            transform: scale(1.1);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎮 Playground HTML</h1>
+        <p class="subtitle">Brinque com essas ferramentas interativas!</p>
+        
+        <div class="section">
+            <div class="section-title">💬 Escreva uma mensagem</div>
+            <input type="text" id="userName" placeholder="Seu nome...">
+            <textarea id="message" placeholder="Escreva algo aqui..." rows="3"></textarea>
+            <button onclick="displayMessage()">Mostrar Mensagem</button>
+            <div id="output"></div>
+        </div>
+        
+        <div class="section">
+            <div class="section-title">🎨 Escolha uma cor</div>
+            <input type="color" id="colorPicker" value="#667eea">
+            <button onclick="changeBackground()">Mudar Fundo</button>
+            <button class="secondary" onclick="resetBackground()">Restaurar</button>
+        </div>
+        
+        <div class="section">
+            <div class="section-title">🎯 Clique nos quadrados</div>
+            <div class="boxes">
+                <div class="box" onclick="clickBox(this)">1</div>
+                <div class="box" onclick="clickBox(this)">2</div>
+                <div class="box" onclick="clickBox(this)">3</div>
+                <div class="box" onclick="clickBox(this)">4</div>
+                <div class="box" onclick="clickBox(this)">5</div>
+            </div>
+            <div id="output" style="margin-top: 10px;"></div>
+        </div>
+        
+        <div class="section">
+            <button class="secondary" onclick="alert('Oi! 👋 Bem-vindo ao playground!')">Me cumprimente</button>
+            <button class="secondary" onclick="console.log('Verifique o console!'); alert('Abra o console (F12) e veja!')">Abrir Console</button>
+        </div>
+    </div>
+    
+    <script>
+        function displayMessage() {
+            const name = document.getElementById('userName').value || 'Anônimo';
+            const message = document.getElementById('message').value || '(nenhuma mensagem)';
+            document.getElementById('output').textContent = `${name} diz: "${message}"`;
+        }
+        
+        function changeBackground() {
+            const color = document.getElementById('colorPicker').value;
+            document.body.style.background = color;
+        }
+        
+        function resetBackground() {
+            document.body.style.background = 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)';
+        }
+        
+        function clickBox(element) {
+            const randomColor = '#' + Math.floor(Math.random()*16777215).toString(16);
+            element.style.backgroundColor = randomColor;
+            document.getElementById('output').textContent = `Você clicou no quadrado ${element.textContent}! Cor: ${randomColor}`;
+        }
+    </script>
+</body>
+</html>
